@@ -58,15 +58,16 @@ git add -A
 if errorlevel 1 goto :fail
 
 git diff --cached --quiet
-if not errorlevel 1 (
-  echo [INFO] No new changes to commit.
-) else (
-  set /p "COMMIT_MESSAGE=Commit message (Enter for default): "
-  if not defined COMMIT_MESSAGE set "COMMIT_MESSAGE=Update Suez 1956 website"
-  git commit -m "%COMMIT_MESSAGE%"
-  if errorlevel 1 goto :fail
-)
+if not errorlevel 1 goto :push
 
+:make_commit
+set "COMMIT_MESSAGE="
+set /p "COMMIT_MESSAGE=Commit message (Enter for default): "
+if not defined COMMIT_MESSAGE set "COMMIT_MESSAGE=Update Suez 1956 website"
+git commit -m "%COMMIT_MESSAGE%"
+if errorlevel 1 goto :fail
+
+:push
 echo [INFO] Pushing to GitHub...
 git push -u origin "%BRANCH%"
 if errorlevel 1 (
