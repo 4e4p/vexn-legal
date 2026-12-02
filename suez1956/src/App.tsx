@@ -1,0 +1,3 @@
+import Hero from './components/Hero';import Chapters from './components/Chapters';import Timeline from './components/Timeline';
+export default function App(){return(<main><Hero/><Chapters/><Timeline/>
+<footer id="about" className="px-6 md:px-16 py-12 bg-[#0a0a0a] text-gray-500 label leading-loose">Educational project · Visuals are artistic placeholders, not archival material. Source list to be added.</footer></main>);}
